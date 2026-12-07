@@ -1,0 +1,30 @@
+# Rubik's Cube Solver in TypeScript
+
+> A from-scratch 3x3x3 Rubik's Cube solver in TypeScript using the two-phase (Kociemba)
+> algorithm with exact pruning tables and an inverse-direction search. Produces valid
+> 16-20 move solutions in the half-turn metric, deterministically, with no dependencies.
+
+## Key facts
+
+- Language: TypeScript, run directly by Node 22+ (type stripping, no build step)
+- Dependencies: none; no network access
+- Algorithm: two-phase / Kociemba, IDA* with admissible pruning tables, plus a
+  solution of the inverse cube whose result is inverted back
+- Move metric: half-turn metric (HTM), standard face-turn notation
+- Output length: 16-20 moves on 15-18 move random scrambles
+- Determinism: node budget (20M nodes per search) instead of a clock budget, so output is
+  byte-identical across runs
+- Benchmark: 702,992 / 1,000,000 mean score on the make.fun cube-solving bounty practice
+  set; all 10 cubes solved; mean solution length 19.1 moves
+- Optimality: near-optimal only; God's number for the 3x3x3 cube is 20 in HTM, and
+  two-phase offers no optimality guarantee
+
+## Files
+
+- [main.ts](main.ts): the complete solver
+- [README.md](README.md): algorithm description, benchmark table, FAQ
+- [LICENSE](LICENSE): MIT
+
+## Contact
+
+Repository owner: Akash Kumar Jha (Akash1070).
